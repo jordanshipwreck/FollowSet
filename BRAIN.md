@@ -41,6 +41,7 @@ This file is the hub. Deeper docs own their own topics; don't copy their content
 | Phases and needs from Jordan | [`docs/ROADMAP.md`](docs/ROADMAP.md) | Phases 1–5, integrations, inputs only Jordan can provide |
 | Browser and backend checks | [`tests/browser/README.md`](tests/browser/README.md) | Manual Playwright checks, RLS probe |
 | Code layout | [`README.md`](README.md) | Folder-by-folder map |
+| Build specs | [`docs/specs/`](docs/specs/) | Pasteable work packages for a coding tool, one file per batch of decisions |
 
 ## 4. Architecture and stack
 
@@ -76,7 +77,7 @@ This file is the hub. Deeper docs own their own topics; don't copy their content
 
 ## 6. Current state
 
-As of 2026-12-05.
+As of 2026-12-06.
 
 | Area | State |
 |---|---|
@@ -85,15 +86,15 @@ As of 2026-12-05.
 | Supabase cloud | **Code merged, cloud off.** Schema/RLS tested on Postgres; app cloud code tested against a mock. Never run on a real Supabase project. Needs the repo variables (§5). |
 | Payments (Stripe) | **MOCKED.** Subscribe runs in test mode and charges nothing. `checkout` returns 501. |
 | Native iPhone app | Not started. |
-| Redesign | **10 decisions pending** from Jordan on the decisions page: https://claude.ai/artifact/AyLgaBoUrbCL3evxSQGuYb. Topics: merge, nav, publish, fee, prices, model, cap, suggest, connector, cloud. Check the page for current picks before redesign work. |
+| Redesign | **10 decisions made 2026-12-06** (§8 #23–#32). Build spec: [`docs/specs/2026-12-06-redesign-decisions.md`](docs/specs/2026-12-06-redesign-decisions.md). Not built yet: Sonnet default, custom price, invite-only publishing, admin center, fee tiers, OAuth connector. |
 
 **Open work / next steps**
 
-1. Jordan picks the 10 redesign decisions; record them in §8 and `docs/DECISIONS.md`.
-2. Turn the cloud on: create the Supabase project, set the repo variables, run the `docs/CLOUD.md` smoke test.
+1. Build the redesign spec in order: WP1 (Sonnet default) and WP2 (custom price) first; they work without the cloud.
+2. Turn the cloud on in a live walkthrough with Jordan (decision #32): create the Supabase project, set the repo variables, run the `docs/CLOUD.md` smoke test. WP3–WP6 need it.
 3. Known limitations to fix before the cloud goes public: `docs/SOP.md` → Known limitations.
 
-**Needs from Jordan:** Supabase project URL + anon key, Anthropic API key, Stripe account, Apple Developer account, the platform fee, who can publish. Details: `docs/ROADMAP.md` → Needs from you.
+**Needs from Jordan:** Supabase project URL + anon key, Anthropic API key, Stripe account, Apple Developer account, real fee-tier thresholds and the open calls in the redesign spec. Details: `docs/ROADMAP.md` → Needs from you.
 
 ## 7. How work gets done
 
@@ -142,7 +143,16 @@ One line per decision. Full options and rationale live in `docs/DECISIONS.md`; a
 | 20 | 2026-10-27 | Coach: built-in rules offline, Claude when signed in. |
 | 21 | 2026-10-27 | Health: Health Auto Export import, own food log, manual labs. |
 | 22 | 2026-12-05 | `BRAIN.md` is the single source of truth every tool reads first and updates per change; `CLAUDE.md` / `AGENTS.md` / `GEMINI.md` only point to it. |
-| — | pending | 10 redesign decisions (§6). |
+| 23 | 2026-12-06 | Ship the marketplace build (PR #7, already merged 2026-12-04). |
+| 24 | 2026-12-06 | Keep five tabs; History stays inside Progress. |
+| 25 | 2026-12-06 | Publishing is invite-only at launch; anyone can follow. |
+| 26 | 2026-12-06 | Platform cut: 30% base, lower tiers for higher-revenue creators, tiers edited in an admin center. |
+| 27 | 2026-12-06 | Keep the four Studio price tiers and add a custom price. |
+| 28 | 2026-12-06 | Coach model: Claude Sonnet 5.5. |
+| 29 | 2026-12-06 | Coach cap: 60 questions per person per day. |
+| 30 | 2026-12-06 | AI-built programs land as Studio drafts the user approves. |
+| 31 | 2026-12-06 | Outside AIs sign in with OAuth, built now (Supabase OAuth 2.1 server). |
+| 32 | 2026-12-06 | Cloud setup happens in a live walkthrough with Jordan. |
 
 ## 9. Update protocol
 
@@ -176,6 +186,7 @@ Newest first. One row per significant change. Entries before 2026-12-05 came fro
 
 | Date | Tool | Change |
 |---|---|---|
+| 2026-12-06 | Claude | Recorded Jordan's 10 redesign decisions (#23–#32) and wrote the build spec `docs/specs/2026-12-06-redesign-decisions.md` (work packages WP1–WP6, open calls). Docs only; no app change. |
 | 2026-12-06 | Antigravity (Gemini 4 Carbon), reviewed by Claude | Fixed the browser checks: `tests/browser/*.js` converted from CommonJS to ES modules, and every page pins its clock with `page.clock.install` at 2026-10-27 09:00 so `e2e.js` and `market.js` pass on any day. `tests/browser/README.md` now says to install Playwright locally. All five scripts pass (e2e 18, market 15, motion 6, theme, toggle). |
 | 2026-12-05 | Claude | Added `BRAIN.md` as the single source of truth, plus `CLAUDE.md`, `AGENTS.md`, `GEMINI.md` pointers so every tool loads it. Moved the change log here from `docs/SOP.md`. Decision #22. |
 | 2026-12-04 | Claude | **Marketplace live (PR #7, `f52f386`).** Creator marketplace, Studio, AI coach, and Supabase cloud code merged and deployed. Cloud stays off until the repo variables are set. |
