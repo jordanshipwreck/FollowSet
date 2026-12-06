@@ -101,6 +101,7 @@ Backfill every existing entry with `source: "generated"`, `maker: "Grok"` for GI
 
 - The app never shows a demo whose status is `flagged` or `rejected`: `mediaFor()` returns the text card instead.
 - A new or replaced demo merges only with `status: "approved"` and a `reviewedAt` date. A unit test fails the build if any demo with `source: "generated"` and `addedAt` on or after 2026-12-06 is not approved. (Add `addedAt?: string` to `DemoRecord`.)
+- A generated demo also needs `moderation.passed === true` (§7.3).
 - Approval comes from Jordan on the review page, never from the tool that generated the clip.
 
 ### 6.5 Done means
@@ -129,6 +130,29 @@ Asked by Jordan 2026-12-06. Short answer: **yes, it runs, but it's slow and lowe
 
 Recommendation: fix the 14 wrong demos with a cloud model first (days, not weeks), and trial Wan 2.2 locally on 3 moves before committing to it. Nothing about the review gate changes.
 
+### 7.2 Which tool (Jordan is open to any, 2026-12-06)
+
+The best fit is **motion control** (motion transfer), not text-to-video. You give it a character image (the house model, or a frame from a creator's LoRA) and a reference video of the move, and it puts that character into exactly that motion. The motion comes from a real person doing the move correctly, so form errors mostly disappear. The output is still fully generated (L3 = B).
+
+| Rank | Tool | Why |
+|---|---|---|
+| 1 | **Kling 2.6 Motion Control** (cloud; also through Higgsfield, which Jordan has connected, ComfyUI partner nodes, and several APIs) | Built for this: character image + motion video → clip. Hosted content filters. |
+| 2 | **Wan 2.2 Animate** (open weights, runs locally on the Mac Studio) | Same idea, free per clip, no filters (see §7.3), slow (§7.1). |
+| 3 | Text/image-to-video (Grok, Veo, Kling standard) | What made today's errors. Use only for a move with no reference yet. |
+
+**Where the reference motion comes from:** any short phone clip of a person doing the move correctly, including Jordan, a trainer, or one of the 22 demos that already look right. Nobody's face in the reference needs to appear in the output. This cuts the 3–5 rerolls per clip the cost estimate assumed.
+
+### 7.3 Content moderation (NSFW)
+
+Jordan flagged that NSFW video might get generated (2026-12-06). Whether that's a risk to block or something intended is pending (decision L7). Until he answers, the spec treats it as a **risk to block**:
+
+- **Policy:** no nudity, sexual content, or sexualized framing in any demo, reference, or creator media, ever. Fitness clothing is fine. That holds for every creator, LoRA or not.
+- **Why it's a hard line for this app:** App Store rule 1.1.4 bars overtly sexual material (blocks the native iPhone app); Stripe's prohibited-business list covers adult content (blocks payments); and GitHub's and Supabase's terms restrict sexually explicit content (blocks hosting). Explicit content made from a real person's likeness without clear written consent can also be a crime in the US (TAKE IT DOWN Act, 2025) and many states. With LoRAs allowed and no license (L4 = A), this is the highest-risk combination in the project.
+- **Moderation step, before the review page:** every generated clip runs through an automated nudity/sexual-content check (sampled frames through a classifier or a moderation API). Anything that trips it is rejected automatically and never shown on the review page, never stored with approved media. Jordan's review is the second check, not the first.
+- **Tool settings:** hosted tools keep their content filters on. Local models (Wan) have no filter, so the automated check is mandatory for local output.
+- **LoRA guardrail:** a creator's LoRA is used only for demo clips in their own programs, with prompts and settings fixed by the pipeline, not free text from the creator.
+- **Record:** `DemoRecord.moderation?: { checkedAt: string; tool: string; passed: boolean }`. The review gate (§6.4) also requires `moderation.passed === true` for generated demos.
+
 ## 8. Decisions (answered by Jordan 2026-12-06)
 
 | # | Question | Pick | Note |
@@ -138,4 +162,5 @@ Recommendation: fix the 14 wrong demos with a cloud model first (days, not weeks
 | L3 | How replacements and references are made | **B: generated end to end** | Claude recommended recorded references; the review gate (§6.4) is mandatory |
 | L4 | Creator likeness (LoRA) | **A: allowed now** | Risk noted in §4; consent log kept |
 | L5 | Marketplace scope | **A: fix the Followset Original first, creator demos later** | |
+| L7 | NSFW: a risk to block, or intended content? | **Pending** | Spec assumes a risk to block (§7.3) |
 | L6 | Where today's media came from | **Grok** (Jordan's recollection) | Record `maker: "Grok"`, `license: "owned (xAI terms)"` after confirming the terms |
