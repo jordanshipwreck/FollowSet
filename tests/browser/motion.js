@@ -1,9 +1,10 @@
-const { chromium } = require('playwright');
+import { chromium } from 'playwright';
 const out = process.argv[2];
 const ok = (c, m) => console.log(c ? 'ok  ' : 'FAIL', m);
 (async () => {
   const b = await chromium.launch();
   const p = await b.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
+  await p.clock.install({ time: new Date('2026-10-27T09:00:00') });
   await p.goto('http://localhost:8766/', { waitUntil: 'networkidle' });
   await p.waitForTimeout(800);
   // nav pill slides: sample transform mid-flight

@@ -4,7 +4,7 @@
 
 If this file and the code disagree, the code is what ships. Fix this file in your PR.
 
-Last updated: 2026-12-05
+Last updated: 2026-12-06
 
 ---
 
@@ -72,12 +72,7 @@ This file is the hub. Deeper docs own their own topics; don't copy their content
 | Type check + build | `npm run build` | `tsc` runs first; type errors block deploys. |
 | Browser checks | `tests/browser/*` (Playwright) | Manual, before releases. See `tests/browser/README.md`. |
 
-**Known test issues (open):**
-
-1. `tests/browser/*.js` are CommonJS, but `package.json` has `"type": "module"`, so `node tests/browser/e2e.js` fails as documented. Workaround: run copies renamed to `.cjs`.
-2. `e2e.js` and `market.js` hard-code dates around Oct 27 2026, so they fail on other days. Workaround: pin the clock (`page.clock.install`).
-
-A fix for both may be in progress in another thread. Check open PRs before touching `tests/browser/`.
+**Known test issues:** none open. The browser scripts are ES modules and pin the browser clock to 2026-10-27 09:00, so they run on any day (fixed 2026-12-06, see §10).
 
 ## 6. Current state
 
@@ -94,10 +89,9 @@ As of 2026-12-05.
 
 **Open work / next steps**
 
-1. Fix the browser-test issues (§5).
-2. Jordan picks the 10 redesign decisions; record them in §8 and `docs/DECISIONS.md`.
-3. Turn the cloud on: create the Supabase project, set the repo variables, run the `docs/CLOUD.md` smoke test.
-4. Known limitations to fix before the cloud goes public: `docs/SOP.md` → Known limitations.
+1. Jordan picks the 10 redesign decisions; record them in §8 and `docs/DECISIONS.md`.
+2. Turn the cloud on: create the Supabase project, set the repo variables, run the `docs/CLOUD.md` smoke test.
+3. Known limitations to fix before the cloud goes public: `docs/SOP.md` → Known limitations.
 
 **Needs from Jordan:** Supabase project URL + anon key, Anthropic API key, Stripe account, Apple Developer account, the platform fee, who can publish. Details: `docs/ROADMAP.md` → Needs from you.
 
@@ -182,6 +176,7 @@ Newest first. One row per significant change. Entries before 2026-12-05 came fro
 
 | Date | Tool | Change |
 |---|---|---|
+| 2026-12-06 | Antigravity (Gemini 4 Carbon), reviewed by Claude | Fixed the browser checks: `tests/browser/*.js` converted from CommonJS to ES modules, and every page pins its clock with `page.clock.install` at 2026-10-27 09:00 so `e2e.js` and `market.js` pass on any day. `tests/browser/README.md` now says to install Playwright locally. All five scripts pass (e2e 18, market 15, motion 6, theme, toggle). |
 | 2026-12-05 | Claude | Added `BRAIN.md` as the single source of truth, plus `CLAUDE.md`, `AGENTS.md`, `GEMINI.md` pointers so every tool loads it. Moved the change log here from `docs/SOP.md`. Decision #22. |
 | 2026-12-04 | Claude | **Marketplace live (PR #7, `f52f386`).** Creator marketplace, Studio, AI coach, and Supabase cloud code merged and deployed. Cloud stays off until the repo variables are set. |
 | 2026-10-27 | Claude | **v4: marketplace, Studio, coach.** New tabs Today / Discover / Coach / Progress / You (History moved under Progress, the Library is now the Exercise vault under Discover). Discover lists programs (free/paid/following filters, program sheet, follow, test-mode subscribe, remix). Studio builds programs from the vault or custom moves with creator video, voice notes, and talk lines, then publishes. Today and the runner follow the chosen program; rest days supported. Runner plays creator media/talk and has an Ask Coach sheet. Coach tab: chat (built-in rules coach, Claude when signed in), food log with macro goals, Health Auto Export import, lab entry with range flags, "Use your own AI" MCP connector. Tablet and desktop layouts (side rail, split workout screen). Supabase cloud written (schema + RLS tested on Postgres; MCP logic tested with the official MCP client; functions not yet deployed). Fixed: Coach page scrolled sideways on phones, desktop rail pill stuck on Today, "1 days"/"1 markers" copy. |
