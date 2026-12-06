@@ -86,7 +86,7 @@ As of 2026-12-06.
 | Supabase cloud | **Code merged, cloud off.** Schema/RLS tested on Postgres; app cloud code tested against a mock. Never run on a real Supabase project. Needs the repo variables (§5). |
 | Payments (Stripe) | **MOCKED.** Subscribe runs in test mode and charges nothing. `checkout` returns 501. |
 | Exercise demos | **14 of 38 demo GIFs show the wrong exercise or form** (Claude frame audit, 2026-12-06; list in `docs/EXERCISE_LIBRARY.md` §3). Stills and GIFs usually show different people. Made with Grok (Jordan's recollection); rights unconfirmed. Not yet reviewed by Jordan. |
-| Exercise library (web review page, 3 reference videos per move, generated demos behind a review gate) | **Spec only, not built.** `docs/EXERCISE_LIBRARY.md`. Decisions #23–28 made 2026-12-06. |
+| Exercise library (web review page, 3 reference videos per move, generated demos behind a review gate) | **Spec only, not built.** `docs/EXERCISE_LIBRARY.md`. Decisions #33–38 made 2026-12-06. |
 | Native iPhone app | Not started. |
 | Redesign | **10 decisions pending** from Jordan on the decisions page: https://claude.ai/artifact/AyLgaBoUrbCL3evxSQGuYb. Topics: merge, nav, publish, fee, prices, model, cap, suggest, connector, cloud. Check the page for current picks before redesign work. |
 
@@ -146,13 +146,13 @@ One line per decision. Full options and rationale live in `docs/DECISIONS.md`; a
 | 20 | 2026-10-27 | Coach: built-in rules offline, Claude when signed in. |
 | 21 | 2026-10-27 | Health: Health Auto Export import, own food log, manual labs. |
 | 22 | 2026-12-05 | `BRAIN.md` is the single source of truth every tool reads first and updates per change; `CLAUDE.md` / `AGENTS.md` / `GEMINI.md` only point to it. |
-| 23 | 2026-12-06 | Exercise demos are reviewed on a separate web page, not inside the app. |
-| 24 | 2026-12-06 | Reference clips and drafts stay off-repo; Supabase storage once the cloud is on. Only approved MP4s ship in `public/media`. |
-| 25 | 2026-12-06 | Demos are generated end to end (not recorded), behind a mandatory review gate. |
-| 26 | 2026-12-06 | Creator likeness models (LoRA) allowed now, without requiring a signed license; consent log kept. |
-| 27 | 2026-12-06 | Fix the Followset Original's demos first; creator demos in the marketplace later. |
-| 28 | 2026-12-06 | Today's demo media is recorded as made with Grok. |
-| 29 | 2026-12-06 | NSFW content is intended, but only as a separate adult product, working name "Follow Set X", with its own repo, hosting, payments, age verification, and verified signed likeness consent. A separate app under the same parent company, with separate accounts everywhere (a separate LLC is suggested). FollowSet stays SFW. |
+| 33 | 2026-12-06 | Exercise demos are reviewed on a separate web page, not inside the app. |
+| 34 | 2026-12-06 | Reference clips and drafts stay off-repo; Supabase storage once the cloud is on. Only approved MP4s ship in `public/media`. |
+| 35 | 2026-12-06 | Demos are generated end to end (not recorded), behind a mandatory review gate. |
+| 36 | 2026-12-06 | Creator likeness models (LoRA) allowed now, without requiring a signed license; consent log kept. |
+| 37 | 2026-12-06 | Fix the Followset Original's demos first; creator demos in the marketplace later. |
+| 38 | 2026-12-06 | Today's demo media is recorded as made with Grok. |
+| 39 | 2026-12-06 | NSFW content is intended, but only as a separate adult product, working name "Follow Set X", with its own repo, hosting, payments, age verification, and verified signed likeness consent. A separate app under the same parent company, with separate accounts everywhere (a separate LLC is suggested). FollowSet stays SFW. |
 | — | pending | 10 redesign decisions (§6). |
 
 ## 9. Update protocol
@@ -187,9 +187,9 @@ Newest first. One row per significant change. Entries before 2026-12-05 came fro
 
 | Date | Tool | Change |
 |---|---|---|
-| 2026-12-06 | Claude | Decision #29: NSFW only as a separate adult product; FollowSet stays SFW. Requirements in `docs/EXERCISE_LIBRARY.md` §7.3. |
+| 2026-12-06 | Claude | Decision #39: NSFW only as a separate adult product; FollowSet stays SFW. Requirements in `docs/EXERCISE_LIBRARY.md` §7.3. |
 | 2026-12-06 | Claude | Exercise library spec: tool recommendation (motion control: Kling 2.6, or Wan 2.2 Animate locally) and a content moderation policy with an automated NSFW check before review (`docs/EXERCISE_LIBRARY.md` §7.2–7.3). L7 pending. |
-| 2026-12-06 | Claude | Recorded Jordan's exercise library picks (#23–28): web review page, fully generated demos behind a mandatory review gate, LoRA allowed now, media made with Grok. Added the local Mac Studio generation assessment (`docs/EXERCISE_LIBRARY.md` §7.1). |
+| 2026-12-06 | Claude | Recorded Jordan's exercise library picks (#33–38): web review page, fully generated demos behind a mandatory review gate, LoRA allowed now, media made with Grok. Added the local Mac Studio generation assessment (`docs/EXERCISE_LIBRARY.md` §7.1). |
 | 2026-12-06 | Claude | Added the exercise library spec (`docs/EXERCISE_LIBRARY.md`): audit of current demos (14 of 38 GIFs wrong), a phone review screen with JSON export, 3 recorded reference videos per move, creator-recorded or reference-driven generated demos with likeness consent. Spec only. Decisions L1–L6 pending. |
 | 2026-12-06 | Antigravity (Gemini 4 Carbon), reviewed by Claude | Fixed the browser checks: `tests/browser/*.js` converted from CommonJS to ES modules, and every page pins its clock with `page.clock.install` at 2026-10-27 09:00 so `e2e.js` and `market.js` pass on any day. `tests/browser/README.md` now says to install Playwright locally. All five scripts pass (e2e 18, market 15, motion 6, theme, toggle). |
 | 2026-12-05 | Claude | Added `BRAIN.md` as the single source of truth, plus `CLAUDE.md`, `AGENTS.md`, `GEMINI.md` pointers so every tool loads it. Moved the change log here from `docs/SOP.md`. Decision #22. |

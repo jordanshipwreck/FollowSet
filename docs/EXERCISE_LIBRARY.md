@@ -144,7 +144,7 @@ The best fit is **motion control** (motion transfer), not text-to-video. You giv
 
 ### 7.3 Content moderation (NSFW)
 
-Jordan flagged that NSFW video might get generated, and on 2026-12-06 chose **intended, as a separate adult product** (L7 = B, decision #29). That splits the work in two:
+Jordan flagged that NSFW video might get generated, and on 2026-12-06 chose **intended, as a separate adult product** (L7 = B, decision #39). That splits the work in two:
 
 **FollowSet itself stays SFW.** Everything below applies to FollowSet with no exceptions:
 
@@ -158,7 +158,7 @@ Jordan flagged that NSFW video might get generated, and on 2026-12-06 chose **in
 **The adult product (working name "Follow Set X") is separate, and out of scope for this repo.** Before any work on it starts, it needs:
 
 - **Its own everything:** private repo, hosting, storage, domain, and payment processor that allow adult content. Nothing in FollowSet's public repo, GitHub Pages, Supabase project, Stripe account, or iPhone app. No shared accounts, so one can't get FollowSet's accounts banned.
-- **Verified, signed, written consent for every real person's likeness**, specific to sexual content, revocable, with ID and age (18+) verification and records kept. This overrides decision #26 for adult content: a FollowSet creator's fitness LoRA is never reused for adult output without that separate consent. Explicit content from someone's likeness without it is illegal in the US (TAKE IT DOWN Act, 2025) and many states. Claude won't help build that pipeline without it.
+- **Verified, signed, written consent for every real person's likeness**, specific to sexual content, revocable, with ID and age (18+) verification and records kept. This overrides decision #36 for adult content: a FollowSet creator's fitness LoRA is never reused for adult output without that separate consent. Explicit content from someone's likeness without it is illegal in the US (TAKE IT DOWN Act, 2025) and many states. Claude won't help build that pipeline without it.
 - **Age verification for viewers**, which many US states and countries now require by law for adult sites.
 - **Generation tools that permit it:** the hosted tools in §7.2 ban explicit output and can close accounts, so the adult product needs its own tools and accounts, separate from FollowSet's.
 - **Legal review** before launch (consent records, age verification, payment processor rules, jurisdictions). US: 18 U.S.C. 2257 record-keeping (performer ID, age, and records custodian) for sexually explicit depictions of real people, and federal and state laws against non-consensual intimate imagery, including AI-made imagery.
@@ -170,7 +170,7 @@ Jordan flagged that NSFW video might get generated, and on 2026-12-06 chose **in
 | Code | This repo | Its own private repo; no shared packages that touch media |
 | Generation accounts | Hosted tools with filters on (§7.2) | Its own tools and accounts |
 | Storage and CDN | FollowSet storage | Separate provider and bucket; no cross-access keys |
-| Identities (LoRAs) | Fitness consent (log, #26) | Verified adult, signed sexual-content consent, 2257 records; never reuses a FollowSet LoRA automatically |
+| Identities (LoRAs) | Fitness consent (log, #36) | Verified adult, signed sexual-content consent, 2257 records; never reuses a FollowSet LoRA automatically |
 | Output gate | Automated NSFW check rejects explicit → review | Consent and age check on every identity before generation → review |
 | Viewers | Anyone | Age-verified adults only |
 | Payments | Stripe | An adult-permitted processor |
