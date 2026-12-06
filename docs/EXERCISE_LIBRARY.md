@@ -161,7 +161,23 @@ Jordan flagged that NSFW video might get generated, and on 2026-12-06 chose **in
 - **Verified, signed, written consent for every real person's likeness**, specific to sexual content, revocable, with ID and age (18+) verification and records kept. This overrides decision #26 for adult content: a FollowSet creator's fitness LoRA is never reused for adult output without that separate consent. Explicit content from someone's likeness without it is illegal in the US (TAKE IT DOWN Act, 2025) and many states. Claude won't help build that pipeline without it.
 - **Age verification for viewers**, which many US states and countries now require by law for adult sites.
 - **Generation tools that permit it:** the hosted tools in §7.2 ban explicit output and can close accounts, so the adult product needs its own tools and accounts, separate from FollowSet's.
-- **Legal review** before launch (consent records, age verification, payment processor rules, jurisdictions).
+- **Legal review** before launch (consent records, age verification, payment processor rules, jurisdictions). US: 18 U.S.C. 2257 record-keeping (performer ID, age, and records custodian) for sexually explicit depictions of real people, and federal and state laws against non-consensual intimate imagery, including AI-made imagery.
+
+**Two generation backends (Jordan, 2026-12-06): yes, but as two separate systems, not one backend with a switch.**
+
+| | Standard (FollowSet) | Adult (separate product) |
+|---|---|---|
+| Code | This repo | Its own private repo; no shared packages that touch media |
+| Generation accounts | Hosted tools with filters on (§7.2) | Its own tools and accounts |
+| Storage and CDN | FollowSet storage | Separate provider and bucket; no cross-access keys |
+| Identities (LoRAs) | Fitness consent (log, #26) | Verified adult, signed sexual-content consent, 2257 records; never reuses a FollowSet LoRA automatically |
+| Output gate | Automated NSFW check rejects explicit → review | Consent and age check on every identity before generation → review |
+| Viewers | Anyone | Age-verified adults only |
+| Payments | Stripe | An adult-permitted processor |
+
+Hard rule: no code path, queue, bucket, key, or account is shared, so nothing adult can reach FollowSet even by mistake. A switch flag on one backend fails the moment someone flips it wrong.
+
+**Recommendation: defer the adult product** until FollowSet's library ships (phase 2) and the cloud and payments are live. It's a second company's worth of compliance; starting it now splits attention from the app that's live today.
 
 
 ## 8. Decisions (answered by Jordan 2026-12-06)
