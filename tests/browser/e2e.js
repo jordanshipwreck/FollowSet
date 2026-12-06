@@ -1,10 +1,11 @@
-const { chromium } = require('playwright');
+import { chromium } from 'playwright';
 const out = process.argv[2];
 const ok = (c, m) => { if (!c) { console.log('FAIL', m); process.exitCode = 1; } else console.log('ok  ', m); };
 (async () => {
   const b = await chromium.launch();
   const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
   const p = await ctx.newPage();
+  await p.clock.install({ time: new Date('2026-10-27T09:00:00') });
   const errs = [];
   p.on('pageerror', (e) => errs.push('PAGEERR ' + e));
   p.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });

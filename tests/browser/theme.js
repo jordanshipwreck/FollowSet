@@ -1,4 +1,4 @@
-const { chromium } = require('playwright');
+import { chromium } from 'playwright';
 const out = process.argv[2];
 (async () => {
   const b = await chromium.launch();
@@ -6,6 +6,7 @@ const out = process.argv[2];
   for (const scheme of ['light', 'dark']) {
     const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, colorScheme: scheme });
     const p = await ctx.newPage();
+    await p.clock.install({ time: new Date('2026-10-27T09:00:00') });
     p.on('pageerror', (e) => errs.push('PAGEERR ' + e));
     p.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });
     await p.goto('http://localhost:8766/', { waitUntil: 'networkidle' });

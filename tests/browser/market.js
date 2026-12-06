@@ -1,9 +1,13 @@
-const { chromium } = require('playwright');
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { chromium } from 'playwright';
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const out = process.argv[2];
 const ok = (c, m) => { console.log(c ? 'ok  ' : 'FAIL', m); if (!c) process.exitCode = 1; };
 (async () => {
   const b = await chromium.launch();
   const p = await b.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
+  await p.clock.install({ time: new Date('2026-10-27T09:00:00') });
   const errs = [];
   p.on('pageerror', (e) => errs.push('PAGEERR ' + e));
   p.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });
@@ -75,7 +79,7 @@ const ok = (c, m) => { console.log(c ? 'ok  ' : 'FAIL', m); if (!c) process.exit
   await p.fill('[data-testid=lab-name]', 'HDL'); await p.fill('[data-testid=lab-value]', '32'); await p.fill('[data-testid=lab-low]', '40');
   await p.click('[data-testid=lab-add]'); await p.click('[aria-label=Close]');
   const [fc] = await Promise.all([p.waitForEvent('filechooser'), p.click('[data-testid=import-health]')]);
-  await fc.setFiles(require('path').join(__dirname, 'hae.json')); await p.waitForTimeout(400);
+  await fc.setFiles(path.join(__dirname, 'hae.json')); await p.waitForTimeout(400);
   ok((await p.textContent('[data-testid=coach]')).includes('181.6'), 'Health Auto Export import shows weight');
   await p.fill('[data-testid=coach-input]', 'How much protein is left today?'); await p.click('[data-testid=coach-send]'); await p.waitForTimeout(300);
   const r2 = await p.textContent('[data-testid=coach-reply] >> nth=-1');

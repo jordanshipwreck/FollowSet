@@ -1,6 +1,6 @@
 # Browser and backend checks
 
-Not run by CI or `npm test`. Run them before a release that touches the screens or the cloud. Playwright and Chromium must be installed globally (`require('playwright')` works).
+Not run by CI or `npm test`. Run them before a release that touches the screens or the cloud. Playwright and Chromium must be installed where `import('playwright')` resolves (e.g. `npm i --no-save playwright && npx playwright install chromium`).
 
 | Script | Checks | Run |
 |---|---|---|
