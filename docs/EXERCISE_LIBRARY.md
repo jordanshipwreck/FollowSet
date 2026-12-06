@@ -1,6 +1,6 @@
 # Exercise library: reviewed demos and reference videos
 
-**Status:** spec only, not built. Backlog item from Jordan, 2026-12-06. Open decisions: `BRAIN.md` §6 and the end of this file.
+**Status:** spec only, not built. Backlog item from Jordan, 2026-12-06. Decisions L1–L6 answered 2026-12-06 (§8).
 **Paste into Antigravity:** this whole file. Build phase 1 first, open a PR per phase, and keep `fitty-v2` untouched (R2).
 
 ## 1. Problem
@@ -28,22 +28,23 @@ Source: 6 evenly spaced frames per GIF. It's a first pass, so Jordan's review ov
 
 Catalog mapping issues to check at the same time: "Reverse crunch on bench" uses the floor reverse-crunch demo, and "Seated calf raise, DB on knees" uses the machine-style slug.
 
-## 4. Candid notes before building
+## 4. Candid notes (kept after the decisions, so the risks stay on record)
 
-- **Generated form demos are the problem, not the fix.** Today's errors are typical of text-to-video: the model produces something plausible-looking with the wrong equipment, path, or joint action. Generation only works if (a) it's driven by a **real reference motion** (video-to-video / motion transfer), not a text prompt, and (b) **every output passes human review** before users see it. No auto-publish, ever.
-- **Cost is mostly rerolls and review time, not the per-second price.** Official rates in Aug 2026 ran about $0.05–$0.70 per second of video depending on model and resolution. ~55 moves × 3 clips × 6 s ≈ 1,000 s, so about $50–$700 a pass. With 3–5 attempts per usable clip that becomes roughly $150–$3,500 (Veo 3.1 Lite low end, top-tier 1080p high end), plus Jordan's review time on every clip. Recording a creator for a day is often cheaper and always more accurate.
-- **The three references should be real footage.** If they're generated, errors compound. Recommendation: the three references are recorded (front, side, 45°) by a qualified person; generated demos are derived from them.
-- **A likeness model is a legal asset.** An influencer's LoRA needs a signed consent and license: what it can be used for, for how long, who holds the weights, takedown on revocation, and no use outside their own programs. Without that, don't train one.
-- **Don't put more video in git.** 74 MB of GIFs already ships in the repo, and GIF is the heaviest format there is. Approved demos should be short MP4/WebM loops (a fraction of the size). Reference clips are production inputs and never ship in the app bundle.
+- **Generated form demos made today's errors.** The current media came from Grok (Jordan, 2026-12-06), and text-to-video produces plausible-looking clips with the wrong equipment, path, or joint action. Jordan chose fully generated demos (L3 = B), so the **review gate in §6.4 is mandatory**: no generated clip reaches users until Jordan approves it.
+- **Prefer motion-driven generation over text prompts.** Even with no recorded footage, generating from an approved clip (image-to-video from an approved start frame, or a motion/character-animation model driven by an approved reference) holds form far better than a fresh text prompt. Approved clips become the 3 references for the next generation.
+- **Cost is mostly rerolls and review time.** Cloud rates in Aug 2026 ran about $0.05–$0.70 per second of video. ~55 moves × 3 clips × 6 s ≈ 1,000 s, so about $50–$700 a pass, or roughly $150–$3,500 with 3–5 attempts per usable clip. Local generation (§7.1) is free per clip but slow.
+- **Likeness without a license (L4 = A).** Jordan allows creator LoRAs now. The risk: with no signed license, a creator can dispute or revoke use of their face after their demos are live, and nothing says who holds the trained weights. A one-page consent form (use, term, who holds the weights, takedown) is cheap; §7 keeps a consent log either way.
+- **Grok terms (secondhand, confirm on x.ai):** the user owns the outputs and may use them commercially; xAI gives no IP indemnity, and real people can't be depicted in misleading ways. Purely AI-generated video may not be copyrightable in the US, so others could reuse it.
+- **Don't put more video in git.** 74 MB of GIFs already ships in the repo, and GIF is the heaviest format. Approved demos become short MP4/WebM loops. Reference clips and rejected drafts stay off-repo.
 
 ## 5. Phases
 
 | # | Phase | Delivers | Jordan tests |
 |---|---|---|---|
-| 1 | **Review what we have** | Provenance and review fields in the catalog; a Review screen; flags saved and exported | Opens Review on his phone, approves or flags all 38 demos, exports the result |
-| 2 | **Fix the wrong ones** | Replacement demos for every flagged move, MP4 loops, matching stills | Re-reviews the replaced moves; nothing flagged remains |
-| 3 | **Reference set** | 3 recorded reference clips per move, stored outside the app bundle | Spot-checks the references for 5 moves |
-| 4 | **Creator demos** | In Studio, a creator records a demo per move, or (later) requests a generated one from their consented likeness; both go through review | A test creator's program shows their own demos after approval |
+| 1 | **Review what we have** | Provenance and review fields in the catalog; a separate web review page; verdicts written into the catalog | Opens the review page on his phone, approves or flags all 54 demos |
+| 2 | **Fix the wrong ones** | Regenerated demos for every flagged move (MP4 loops, matching stills), each passing the review gate | Re-reviews the replaced moves; nothing flagged remains |
+| 3 | **Reference set** | 3 approved clips per move (front, side, 45°), stored off-repo, used to drive future generation | Spot-checks the references for 5 moves |
+| 4 | **Creator demos** | A creator records a demo, or has one generated from their LoRA; both go through the same review gate | A test creator's program shows their own demos after approval |
 
 Phase 4 depends on the cloud being on (`docs/CLOUD.md`) and on the likeness consent terms.
 
@@ -64,6 +65,7 @@ interface DemoRecord {
   status: "unreviewed" | "approved" | "flagged" | "rejected";
   reviewNote?: string;    // why it was flagged
   reviewedAt?: string;    // YYYY-MM-DD
+  addedAt?: string;       // YYYY-MM-DD; drives the review gate (§6.4)
 }
 
 interface ReferenceClip {
@@ -78,41 +80,62 @@ demo?: DemoRecord;
 references?: ReferenceClip[];   // target: 3, one per angle
 ```
 
-Backfill every existing entry with `source: "generated"` for GIFs (the stills/GIF mismatch suggests a generator; confirm with Jordan), `"illustration"` for SVGs, `license: "unknown"`, `status: "unreviewed"`. Seed `reviewNote` from §3 for the 14 wrong and 2 questionable moves, but leave status `unreviewed` so Jordan's call is the record.
+Backfill every existing entry with `source: "generated"`, `maker: "Grok"` for GIFs and stills (L6), `"illustration"` for SVGs, `license: "unknown"` until the xAI terms are confirmed, `status: "unreviewed"`. Seed `reviewNote` from §3 for the 14 wrong and 2 questionable moves, but leave status `unreviewed` so Jordan's call is the record.
 
-### 6.2 Review screen
+### 6.2 Review page (web only, not in the app; L1 = B)
 
-- Route: You → **Exercise review** (hidden unless the URL has `?review=1`, which sets `localStorage["followset-review-on"] = "1"` so it stays on). Not visible to normal users.
+- A standalone page, not a screen inside FollowSet. Two ways to build it:
+  - **Recommended:** Claude builds it as a private Claude page (artifact). It loads `exercises.json` and the media from the live site, and saves each verdict in the page's own store, so verdicts follow Jordan across devices. Claude then writes them into the catalog in a PR.
+  - **If Antigravity builds it:** `review.html` at the repo root, its own Vite entry, deployed with Pages at `/FollowSet/review.html`. Verdicts in localStorage key `followset-review-v1` (**never** `fitty-v2`), with an **Export review.json** button; a PR merges the export into the catalog.
 - One card per media slug (54 today; several catalog entries share one demo): the demo playing large, the still next to it, name, cues, current status and note.
 - Buttons: **Approve**, **Flag** (requires a short reason; quick chips: wrong exercise, wrong equipment, bad form, still ≠ demo, other), **Skip**.
 - Filters: unreviewed / flagged / approved / no video. Progress: "23 of 54 reviewed".
-- Storage: new key `followset-review-v1` in localStorage, `{ [slug]: { status, note, reviewedAt } }`. **Never** `fitty-v2`.
-- **Export:** a button that downloads `review.json`. A maintainer (or Antigravity) merges it into `public/exercises.json` in a PR. No in-app write to the catalog.
-- Phone width first; works offline.
+- Phone width first.
 
 ### 6.3 Tests
 
-- Unit: every catalog entry's `demo.status` is a valid value; every `still` and `src` exists on disk; review state round-trips; `fitty-v2` is untouched by review actions.
-- Browser: add `tests/browser/review.js`: open with `?review=1`, flag one move with a reason, approve one, export, and check the JSON.
+- Unit: every catalog entry's `demo.status` is a valid value; every `still` and `src` exists on disk; the review gate in §6.4 holds.
+- If built in the repo: `tests/browser/review.js` flags one move with a reason, approves one, exports, and checks the JSON; `fitty-v2` is untouched.
 
-### 6.4 Done means
+### 6.4 Review gate (mandatory, because demos are generated)
 
-Jordan has reviewed all 54 moves on his phone, the export is merged into the catalog in a PR, and `BRAIN.md` §6 shows the counts. Rendering the screen is not done.
+- The app never shows a demo whose status is `flagged` or `rejected`: `mediaFor()` returns the text card instead.
+- A new or replaced demo merges only with `status: "approved"` and a `reviewedAt` date. A unit test fails the build if any demo with `source: "generated"` and `addedAt` on or after 2026-12-06 is not approved. (Add `addedAt?: string` to `DemoRecord`.)
+- Approval comes from Jordan on the review page, never from the tool that generated the clip.
+
+### 6.5 Done means
+
+Jordan has reviewed all 54 moves on his phone, the verdicts are merged into the catalog in a PR, flagged demos fall back to the text card, and `BRAIN.md` §6 shows the counts. Rendering the page is not done.
 
 ## 7. Phase 2–4 notes (spec later)
 
 - **Format:** MP4 (H.264) + WebM loops, ≤ 6 s, ≤ 720p, muted, `playsinline loop`, still = first frame. Bump the media cache in `public/sw.js` when paths change.
-- **Generation pipeline (if chosen):** reference clip → motion transfer onto an approved identity → review queue → approved demo. Record model, seed, and reference used in `DemoRecord.maker`. Never text-to-video for form demos.
-- **Consent log:** `docs/TALENT.md` (no personal contact details in the public repo): talent id, what they consented to, date, expiry, revocation steps. A revoked talent's demos are pulled from the catalog in the next release.
+- **Generation pipeline (L3 = B):** approved reference (start frame or clip) + identity (house look or a creator's LoRA) → generate → review page → approved demo. Record model, seed, and reference used in `DemoRecord.maker`. Plain text-to-video only when no approved reference exists yet, and expect more rerolls.
+- **Consent log** (kept even without a signed license, L4 = A): `docs/TALENT.md` (no personal contact details in the public repo): talent id, what they consented to, date, expiry, revocation steps. A revoked talent's demos are pulled from the catalog in the next release.
 - **Creator recording in Studio** already exists per program item (`Item.videoRef`). Phase 4 extends it so a creator's approved demo can attach to the catalog move, not just one program.
 
-## 8. Open decisions (asked 2026-12-06)
+### 7.1 Local generation on the Mac Studio (128 GB)
 
-| # | Question | Recommendation |
+Asked by Jordan 2026-12-06. Short answer: **yes, it runs, but it's slow and lower quality than cloud models.** Use it for overnight batches of drafts, not for the first fix.
+
+| | Local (Mac Studio) | Cloud (Veo, Kling, Grok, etc.) |
 |---|---|---|
-| L1 | Where the review happens | In-app hidden Review screen with JSON export |
-| L2 | Where reference clips and new demos are stored | Supabase storage once the cloud is on; until then a private folder/drive outside the repo, with only approved MP4s in `public/media` |
-| L3 | How replacements and references are made | Recorded references; generated demos only via motion transfer from them, always reviewed |
-| L4 | Creator likeness (LoRA) | Later, and only with a signed license; not in the first build |
-| L5 | Marketplace scope | Internal first (fix the Followset Original), creator demos in phase 4 |
-| L6 | Where today's media came from | Jordan to confirm the tool/source and that we have the rights |
+| Models | Wan 2.2 (5B and 14B), LTX-2.x, HunyuanVideo 1.5, via ComfyUI (PyTorch MPS) or MLX ports | Current frontier models |
+| Speed | Minutes per second of video. Measured on an M5 MacBook Pro (48 GB), Wan 2.2 14B: 3 s clip at 832×480 in ~10 min; 5 s in ~25 min. An Ultra chip is faster, maybe 2×; unmeasured | Seconds to a couple of minutes per clip |
+| Resolution | ~480p reliable; 720p tight | 720p–4K |
+| Cost | Electricity | ~$0.05–$0.70 per second |
+| LoRA | Wan and LTX have LoRA workflows; running one on a Mac works, training one is much easier on an NVIDIA GPU or a cloud trainer | Platform identity features, or a hosted LoRA |
+| Fit | Free rerolls overnight: ~55 moves × 3 clips × 4 tries ≈ 660 clips × ~5–10 min ≈ 55–110 hours | Fast first pass |
+
+Recommendation: fix the 14 wrong demos with a cloud model first (days, not weeks), and trial Wan 2.2 locally on 3 moves before committing to it. Nothing about the review gate changes.
+
+## 8. Decisions (answered by Jordan 2026-12-06)
+
+| # | Question | Pick | Note |
+|---|---|---|---|
+| L1 | Where the review happens | **B: separate web page only** | Not in the app. §6.2 |
+| L2 | Where reference clips and new demos are stored | **A: off-repo now, Supabase storage when the cloud is on** | Only approved MP4s go in `public/media` |
+| L3 | How replacements and references are made | **B: generated end to end** | Claude recommended recorded references; the review gate (§6.4) is mandatory |
+| L4 | Creator likeness (LoRA) | **A: allowed now** | Risk noted in §4; consent log kept |
+| L5 | Marketplace scope | **A: fix the Followset Original first, creator demos later** | |
+| L6 | Where today's media came from | **Grok** (Jordan's recollection) | Record `maker: "Grok"`, `license: "owned (xAI terms)"` after confirming the terms |
