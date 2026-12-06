@@ -155,7 +155,7 @@ Jordan flagged that NSFW video might get generated, and on 2026-12-06 chose **in
 - **LoRA guardrail:** a creator's LoRA is used only for demo clips in their own programs, with prompts and settings fixed by the pipeline, not free text from the creator.
 - **Record:** `DemoRecord.moderation?: { checkedAt: string; tool: string; passed: boolean }`. The review gate (§6.4) also requires `moderation.passed === true` for generated demos.
 
-**The adult product is separate, and out of scope for this repo.** Before any work on it starts, it needs:
+**The adult product (working name "Follow Set X") is separate, and out of scope for this repo.** Before any work on it starts, it needs:
 
 - **Its own everything:** private repo, hosting, storage, domain, and payment processor that allow adult content. Nothing in FollowSet's public repo, GitHub Pages, Supabase project, Stripe account, or iPhone app. No shared accounts, so one can't get FollowSet's accounts banned.
 - **Verified, signed, written consent for every real person's likeness**, specific to sexual content, revocable, with ID and age (18+) verification and records kept. This overrides decision #26 for adult content: a FollowSet creator's fitness LoRA is never reused for adult output without that separate consent. Explicit content from someone's likeness without it is illegal in the US (TAKE IT DOWN Act, 2025) and many states. Claude won't help build that pipeline without it.
