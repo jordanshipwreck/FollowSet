@@ -190,6 +190,7 @@ Shortcuts taken on purpose. Fix before the cloud goes public.
 
 | Limitation | Risk | Fix |
 |---|---|---|
+| 14 of 38 exercise demo GIFs show the wrong move or form; source and rights of all media unrecorded | Users copy bad form; possible rights problem | `docs/EXERCISE_LIBRARY.md` phases 1–2: review every demo, replace flagged ones, record provenance. |
 | Paywall is app-side: published paid programs' `days` are readable by anyone through the API | A technical user can read a paid program for free | With Stripe live, split `days` into a table readable only with an active `subscriptions` row (or the creator). |
 | Subscribe is test mode (MOCKED) | No revenue; creators can't get paid | Stripe Connect + `checkout` + a webhook (docs/CLOUD.md → Payments). |
 | Cloud functions never run on Supabase | Unknown deploy/runtime issues | Run the docs/CLOUD.md smoke test. |
