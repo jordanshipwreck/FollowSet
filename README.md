@@ -4,6 +4,7 @@ A workout PWA and creator marketplace. Follow a program (the Followset Original 
 
 GitHub Pages serves it at https://jordanshipwreck.github.io/FollowSet/. Workouts are stored on the phone (`localStorage` key `fitty-v2`), and Google Drive keeps an optional backup.
 
+- **Start here (every person and every AI tool):** [`BRAIN.md`](BRAIN.md): rules, current state, workflow, decisions, change log
 - **How to run, fix, and maintain it:** [`docs/SOP.md`](docs/SOP.md)
 - **Why it is built this way:** [`docs/DECISIONS.md`](docs/DECISIONS.md)
 - **How it should look:** [`docs/DESIGN.md`](docs/DESIGN.md)
