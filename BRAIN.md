@@ -152,7 +152,7 @@ One line per decision. Full options and rationale live in `docs/DECISIONS.md`; a
 | 26 | 2026-12-06 | Creator likeness models (LoRA) allowed now, without requiring a signed license; consent log kept. |
 | 27 | 2026-12-06 | Fix the Followset Original's demos first; creator demos in the marketplace later. |
 | 28 | 2026-12-06 | Today's demo media is recorded as made with Grok. |
-| 29 | 2026-12-06 | NSFW content is intended, but only as a separate adult product with its own repo, hosting, payments, age verification, and verified signed likeness consent. FollowSet stays SFW. |
+| 29 | 2026-12-06 | NSFW content is intended, but only as a separate adult product with its own repo, hosting, payments, age verification, and verified signed likeness consent. A separate app under the same parent company, with separate accounts everywhere (a separate LLC is suggested). FollowSet stays SFW. |
 | — | pending | 10 redesign decisions (§6). |
 
 ## 9. Update protocol

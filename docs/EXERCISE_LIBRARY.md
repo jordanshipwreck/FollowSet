@@ -175,6 +175,8 @@ Jordan flagged that NSFW video might get generated, and on 2026-12-06 chose **in
 | Viewers | Anyone | Age-verified adults only |
 | Payments | Stripe | An adult-permitted processor |
 
+**Company and accounts (Jordan, 2026-12-06):** a separate app under the same parent company, with separate accounts everywhere (developer, cloud, generation, payments, email, domains). Caveat: payment processors and banks underwrite the legal entity, so an adult app under the same company can still get FollowSet's merchant account, bank account, or Apple developer account reviewed or closed. Option to weigh with an accountant or lawyer: a separate LLC or subsidiary for the adult app, with its own bank account and EIN.
+
 Hard rule: no code path, queue, bucket, key, or account is shared, so nothing adult can reach FollowSet even by mistake. A switch flag on one backend fails the moment someone flips it wrong.
 
 **Recommendation: defer the adult product** until FollowSet's library ships (phase 2) and the cloud and payments are live. It's a second company's worth of compliance; starting it now splits attention from the app that's live today.
