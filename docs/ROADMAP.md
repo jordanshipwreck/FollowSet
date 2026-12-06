@@ -13,6 +13,7 @@ Decisions behind this: `docs/DECISIONS.md` #13–20.
 | 3 | Payments: Stripe Connect, creator payouts, real paywall | **Not built.** Subscribe runs in test mode. | Subscribe to a $4.99 program with a Stripe test card, see it unlock, cancel. |
 | 4 | Native iPhone app | **Not started.** | Apple Health and Hume sync with no export step, background rest-timer notifications. |
 | 5 | Integrations | Partly: Health Auto Export import, own food log, manual labs. | See below. |
+| — | Exercise library: reviewed demos, 3 reference videos per move, creator-recorded or generated demos | **Spec only.** `docs/EXERCISE_LIBRARY.md` (its own phases 1–4). | Review all demos on your phone in the Review screen and export the flags. |
 
 ## Integrations: what's possible
 
