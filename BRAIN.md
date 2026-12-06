@@ -94,7 +94,7 @@ As of 2026-12-06.
 2. Turn the cloud on in a live walkthrough with Jordan (decision #32): create the Supabase project, set the repo variables, run the `docs/CLOUD.md` smoke test. WP3–WP6 need it.
 3. Known limitations to fix before the cloud goes public: `docs/SOP.md` → Known limitations.
 
-**Needs from Jordan:** Supabase project URL + anon key, Anthropic API key, Stripe account, Apple Developer account, real fee-tier thresholds and the open calls in the redesign spec. Details: `docs/ROADMAP.md` → Needs from you.
+**Needs from Jordan:** Supabase project URL + anon key, Anthropic API key, Stripe account, Apple Developer account, real fee-tier thresholds (placeholders editable in the admin center). Details: `docs/ROADMAP.md` → Needs from you.
 
 ## 7. How work gets done
 
@@ -146,12 +146,12 @@ One line per decision. Full options and rationale live in `docs/DECISIONS.md`; a
 | 23 | 2026-12-06 | Ship the marketplace build (PR #7, already merged 2026-12-04). |
 | 24 | 2026-12-06 | Keep five tabs; History stays inside Progress. |
 | 25 | 2026-12-06 | Publishing is invite-only at launch; anyone can follow. |
-| 26 | 2026-12-06 | Platform cut: 30% base, lower tiers for higher-revenue creators, tiers edited in an admin center. |
+| 26 | 2026-12-06 | Platform cut: 30% base, lower tiers for higher-revenue creators (last calendar month's revenue, one rate on all of it), tiers edited in an admin center. |
 | 27 | 2026-12-06 | Keep the four Studio price tiers and add a custom price. |
 | 28 | 2026-12-06 | Coach model: Claude Sonnet 5.5. |
 | 29 | 2026-12-06 | Coach cap: 60 questions per person per day. |
 | 30 | 2026-12-06 | AI-built programs land as Studio drafts the user approves. |
-| 31 | 2026-12-06 | Outside AIs sign in with OAuth, built now (Supabase OAuth 2.1 server). |
+| 31 | 2026-12-06 | Outside AIs sign in with OAuth, built now (Supabase OAuth 2.1 server); the key link is removed when OAuth ships. |
 | 32 | 2026-12-06 | Cloud setup happens in a live walkthrough with Jordan. |
 
 ## 9. Update protocol
@@ -186,7 +186,7 @@ Newest first. One row per significant change. Entries before 2026-12-05 came fro
 
 | Date | Tool | Change |
 |---|---|---|
-| 2026-12-06 | Claude | Recorded Jordan's 10 redesign decisions (#23–#32) and wrote the build spec `docs/specs/2026-12-06-redesign-decisions.md` (work packages WP1–WP6, open calls). Docs only; no app change. |
+| 2026-12-06 | Claude | Recorded Jordan's 10 redesign decisions (#23–#32) and wrote the build spec `docs/specs/2026-12-06-redesign-decisions.md` (work packages WP1–WP6). Jordan's answers to the open calls are in: fee tier by last calendar month, one rate on all revenue, key link removed when OAuth ships. Docs only; no app change. |
 | 2026-12-06 | Antigravity (Gemini 4 Carbon), reviewed by Claude | Fixed the browser checks: `tests/browser/*.js` converted from CommonJS to ES modules, and every page pins its clock with `page.clock.install` at 2026-10-27 09:00 so `e2e.js` and `market.js` pass on any day. `tests/browser/README.md` now says to install Playwright locally. All five scripts pass (e2e 18, market 15, motion 6, theme, toggle). |
 | 2026-12-05 | Claude | Added `BRAIN.md` as the single source of truth, plus `CLAUDE.md`, `AGENTS.md`, `GEMINI.md` pointers so every tool loads it. Moved the change log here from `docs/SOP.md`. Decision #22. |
 | 2026-12-04 | Claude | **Marketplace live (PR #7, `f52f386`).** Creator marketplace, Studio, AI coach, and Supabase cloud code merged and deployed. Cloud stays off until the repo variables are set. |

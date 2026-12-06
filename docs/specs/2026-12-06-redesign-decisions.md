@@ -1,6 +1,6 @@
 # Spec: apply the 10 redesign decisions
 
-Status: **ready to build in order below**. Items marked BLOCKED wait on an answer from Jordan (see "Open calls").
+Status: **ready to build in order below**. Jordan answered open calls 1–3 on 2026-12-06 (see "Open calls").
 Source: Jordan's picks on the decisions page (https://claude.ai/artifact/AyLgaBoUrbCL3evxSQGuYb), saved 2026-12-06.
 Recorded as decisions #23–#32 in `BRAIN.md` §8 and `docs/DECISIONS.md`.
 
@@ -76,12 +76,12 @@ Anyone can still sign in, browse, follow, and subscribe. Only invited creators c
 - **Fee tiers** section: see WP5.
 - Follow `docs/DESIGN.md` (glass cards, lime accent, Outfit). Check at phone and desktop width.
 
-## WP5: Tiered platform fee (BLOCKED on open calls 1 and 2)
+## WP5: Tiered platform fee
 
 Jordan's rule: the more revenue a creator brings, the smaller Followset's cut. Base is 30%. The tiers are edited in the admin center, not hard-coded.
 
 - Migration: `fee_tiers (min_revenue_cents integer primary key, fee_bps integer check (fee_bps between 0 and 10000))`. Seed placeholders, all editable: `$0 → 30%`, `$1,000 → 20%`, `$10,000 → 10%` (monthly gross). Admin-only RLS.
-- Function `creator_fee_bps(creator uuid)`: picks the tier from the creator's revenue in the window chosen in open call 1, applied as chosen in open call 2.
+- Function `creator_fee_bps(creator uuid)`: picks the tier from the creator's gross subscription revenue in the **last calendar month** (open call 1A), and applies that **one rate to all of the creator's revenue** (open call 2A, no brackets). The tier is recalculated on the 1st of each month; a new creator starts at the base tier.
 - Admin center: edit, add, and remove tiers; show each creator's current tier and cut.
 - Studio (creator view): "Followset's cut: 30%. Earn $1,000/mo to drop to 20%."
 - Stripe is still MOCKED, so revenue comes from test-mode `subscriptions`. Label it MOCKED in the UI and in `BRAIN.md` §6. When Stripe Connect lands, `checkout` reads `creator_fee_bps` for the application fee.
@@ -95,18 +95,24 @@ Replaces the private key link with a proper "Sign in to Followset" screen. Pick 
 - Enable it in the Supabase dashboard during or after the walkthrough. Add the consent page the server redirects to: a new route in the app (`#/oauth/consent`) that shows the requesting app's name and what it can do (read your training data, suggest programs as Studio drafts) with Allow and Deny.
 - `supabase/functions/mcp/index.ts`: accept an OAuth access token (verify the Supabase JWT and use its `sub` as the user). Serve the protected-resource metadata the MCP spec requires so clients find the auth server.
 - Scopes stay the same as today's key: read own data plus `suggest_program`. Still nothing writes to the user's plan.
-- Coach tab → "Use your own AI": show the plain MCP URL plus "Your AI will ask you to sign in". Keep or remove the key link per open call 3.
+- Coach tab → "Use your own AI": show the plain MCP URL plus "Your AI will ask you to sign in".
+- **Remove the private key link in the same PR that ships OAuth** (open call 3B): drop the key-link UI, the `mcp-key` function, and key auth in `mcp`; add a migration that revokes every row in `mcp_keys` (keep the table until a later cleanup). Existing key links stop working on deploy, so anyone using one reconnects through sign-in.
 - Test with the official MCP TypeScript client and with at least one of Claude, ChatGPT, or Grok against the live project. Update `docs/CLOUD.md` status honestly.
 
 ---
 
-## Open calls for Jordan
+## Open calls
 
-1. **Fee tier window**: A. Last calendar month's revenue (recommended: predictable, recalculated monthly) · B. Trailing 30 days · C. Lifetime revenue.
-2. **How the tier applies**: A. Whole revenue at the creator's tier rate (recommended: simplest to explain) · B. Bracketed like taxes (first $1,000 at 30%, the next at 20%…).
-3. **Key link once OAuth ships**: A. Keep it as a fallback until OAuth is proven live, then remove it (recommended) · B. Remove it as soon as OAuth ships.
-4. **Real fee thresholds**: placeholders are $1,000 and $10,000 per month. Jordan can change them in the admin center at any time, so this doesn't block the build.
-5. **Custom price range**: default $0.99–$99.99. Say if you want a different range.
+Answered by Jordan 2026-12-06:
+
+1. **Fee tier window:** A. Last calendar month's revenue.
+2. **How the tier applies:** A. One rate on all of the creator's revenue.
+3. **Key link once OAuth ships:** B. Remove it as soon as OAuth ships.
+
+Still open (neither blocks the build):
+
+4. **Real fee thresholds**: placeholders are $1,000 and $10,000 per month. Jordan can change them in the admin center at any time.
+5. **Custom price range**: default $0.99–$99.99 unless Jordan says otherwise.
 
 ## Answer to the model question (#6)
 
