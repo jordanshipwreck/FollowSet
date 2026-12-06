@@ -18,6 +18,7 @@ Last updated: 2026-12-06
 | R4 | **Never commit secrets.** The Supabase anon key and URL are repo *variables*; the Anthropic key is a Supabase *secret*. | The repo is public. |
 | R5 | **Don't call something done until it's verified.** `npm test` and `npm run build` pass; screens are checked in a browser. Mocked things say MOCKED in code and in §6. | Compiling is not working. |
 | R6 | **One driver per file set.** If another agent or thread is working on files, don't edit them; coordinate first. | Concurrent edits from different tools collide. |
+| R7 | **The agent in charge is the executive, not the worker.** It delegates to cheaper models, reviews, and escalates after 3 failed reviews (§7 → Agent operating model). | Cheaper models do most work fine; looping on a model that can't do the job wastes more than upgrading. |
 
 ## 2. What FollowSet is
 
@@ -114,6 +115,28 @@ As of 2026-12-05.
 6. Update this file per §9, plus any doc in §3 your change affects.
 7. Open a PR with what changed and how it was checked. Don't merge it yourself; Jordan merges.
 
+### Agent operating model
+
+Applies to every tool (Claude Code, Antigravity / Gemini, Cursor, anything else). Jordan's standing rule, decision #23.
+
+1. **You are the executive.** The agent Jordan talks to plans, splits the work, delegates, reviews, and accepts. It is not there to do the tasks itself.
+2. **Delegate to the cheapest model that can reliably do the piece.** Hand each piece to a subagent on a lower tier with a clear brief: the goal, the files, the rules in §1 that apply, and how it will be checked.
+3. **Review what comes back.** Run `npm test` and `npm run build`, read the diff, and check it against the brief. Never accept work just because the subagent says it's done (R5).
+4. **Three strikes.** Count failed reviews per piece of work. After the **3rd** failed review, stop sending it back to the same model: either move it up a tier, or do it yourself. Say which in the PR.
+5. **The executive keeps** planning, architecture calls, hard debugging, final review, and updating this file.
+
+| Tier | Claude | Gemini (Antigravity) | Use for |
+|---|---|---|---|
+| Low | Haiku | Flash-Lite / Flash | Mechanical edits, renames, docs, test fixes with a known cause, searching the code |
+| Mid | Sonnet | Flash with thinking, or Pro | Features, multi-file changes, UI work |
+| High | Opus or the top model | Pro (top) | Architecture, hard bugs, escalations after 3 strikes, the executive role |
+
+Use the newest model in each family. Names change; the tiers don't.
+
+**When not to delegate:** a task of a few steps, where writing the brief costs more than doing it. The executive just does it.
+
+**When the tool can't spawn subagents** (or can't pick their model): work on the lowest tier that can do the job, and apply the same 3-strike rule by switching the session's model up a tier.
+
 ## 8. Decision log
 
 One line per decision. Full options and rationale live in `docs/DECISIONS.md`; add the full row there and one line here.
@@ -142,6 +165,7 @@ One line per decision. Full options and rationale live in `docs/DECISIONS.md`; a
 | 20 | 2026-10-27 | Coach: built-in rules offline, Claude when signed in. |
 | 21 | 2026-10-27 | Health: Health Auto Export import, own food log, manual labs. |
 | 22 | 2026-12-05 | `BRAIN.md` is the single source of truth every tool reads first and updates per change; `CLAUDE.md` / `AGENTS.md` / `GEMINI.md` only point to it. |
+| 23 | 2026-12-06 | Agent operating model: the building agent is the executive. It delegates to cheaper subagents and reviews; after 3 failed reviews of one piece it upgrades the model or does the work itself (§7). |
 | — | pending | 10 redesign decisions (§6). |
 
 ## 9. Update protocol
@@ -176,6 +200,7 @@ Newest first. One row per significant change. Entries before 2026-12-05 came fro
 
 | Date | Tool | Change |
 |---|---|---|
+| 2026-12-06 | Claude | Added the agent operating model (§7, rule R7, decision #23): executive agent delegates to cheaper subagents, reviews, escalates after 3 failed reviews. Tool-agnostic tiers for Claude and Gemini. |
 | 2026-12-06 | Antigravity (Gemini 4 Carbon), reviewed by Claude | Fixed the browser checks: `tests/browser/*.js` converted from CommonJS to ES modules, and every page pins its clock with `page.clock.install` at 2026-10-27 09:00 so `e2e.js` and `market.js` pass on any day. `tests/browser/README.md` now says to install Playwright locally. All five scripts pass (e2e 18, market 15, motion 6, theme, toggle). |
 | 2026-12-05 | Claude | Added `BRAIN.md` as the single source of truth, plus `CLAUDE.md`, `AGENTS.md`, `GEMINI.md` pointers so every tool loads it. Moved the change log here from `docs/SOP.md`. Decision #22. |
 | 2026-12-04 | Claude | **Marketplace live (PR #7, `f52f386`).** Creator marketplace, Studio, AI coach, and Supabase cloud code merged and deployed. Cloud stays off until the repo variables are set. |
