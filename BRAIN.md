@@ -117,7 +117,7 @@ As of 2026-12-05.
 
 ### Agent operating model
 
-Applies to every tool (Claude Code, Antigravity / Gemini, Cursor, anything else). Jordan's standing rule, decision #23.
+Applies to every tool (Claude Code, Antigravity / Gemini, Cursor, anything else). Jordan's standing rule, decision #40.
 
 1. **You are the executive.** The agent Jordan talks to plans, splits the work, delegates, reviews, and accepts. It is not there to do the tasks itself.
 2. **Delegate to the cheapest model that can reliably do the piece.** Hand each piece to a subagent on a lower tier with a clear brief: the goal, the files, the rules in §1 that apply, and how it will be checked.
@@ -165,7 +165,7 @@ One line per decision. Full options and rationale live in `docs/DECISIONS.md`; a
 | 20 | 2026-10-27 | Coach: built-in rules offline, Claude when signed in. |
 | 21 | 2026-10-27 | Health: Health Auto Export import, own food log, manual labs. |
 | 22 | 2026-12-05 | `BRAIN.md` is the single source of truth every tool reads first and updates per change; `CLAUDE.md` / `AGENTS.md` / `GEMINI.md` only point to it. |
-| 23 | 2026-12-06 | Agent operating model: the building agent is the executive. It delegates to cheaper subagents and reviews; after 3 failed reviews of one piece it upgrades the model or does the work itself (§7). |
+| 40 | 2026-12-06 | Agent operating model: the building agent is the executive. It delegates to cheaper subagents and reviews; after 3 failed reviews of one piece it upgrades the model or does the work itself (§7). |
 | — | pending | 10 redesign decisions (§6). |
 
 ## 9. Update protocol
@@ -200,7 +200,7 @@ Newest first. One row per significant change. Entries before 2026-12-05 came fro
 
 | Date | Tool | Change |
 |---|---|---|
-| 2026-12-06 | Claude | Added the agent operating model (§7, rule R7, decision #23): executive agent delegates to cheaper subagents, reviews, escalates after 3 failed reviews. Tool-agnostic tiers for Claude and Gemini. |
+| 2026-12-06 | Claude | Added the agent operating model (§7, rule R7, decision #40): executive agent delegates to cheaper subagents, reviews, escalates after 3 failed reviews. Tool-agnostic tiers for Claude and Gemini. |
 | 2026-12-06 | Antigravity (Gemini 4 Carbon), reviewed by Claude | Fixed the browser checks: `tests/browser/*.js` converted from CommonJS to ES modules, and every page pins its clock with `page.clock.install` at 2026-10-27 09:00 so `e2e.js` and `market.js` pass on any day. `tests/browser/README.md` now says to install Playwright locally. All five scripts pass (e2e 18, market 15, motion 6, theme, toggle). |
 | 2026-12-05 | Claude | Added `BRAIN.md` as the single source of truth, plus `CLAUDE.md`, `AGENTS.md`, `GEMINI.md` pointers so every tool loads it. Moved the change log here from `docs/SOP.md`. Decision #22. |
 | 2026-12-04 | Claude | **Marketplace live (PR #7, `f52f386`).** Creator marketplace, Studio, AI coach, and Supabase cloud code merged and deployed. Cloud stays off until the repo variables are set. |
