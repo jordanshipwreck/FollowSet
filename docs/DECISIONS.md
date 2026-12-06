@@ -30,3 +30,4 @@
 | 26 | Creator likeness (LoRA) | Allowed now; later with a signed license; never | Allowed now | Jordan's pick. Risk: no license means a creator can dispute or revoke use. A consent log is kept anyway. | 2026-12-06 |
 | 27 | Exercise library scope | Fix the Original first; marketplace from day one | Fix the Original first | Smallest testable slice. | 2026-12-06 |
 | 28 | Source of today's demo media | — | Grok (Jordan's recollection) | Recorded for provenance; terms to confirm on x.ai. | 2026-12-06 |
+| 29 | NSFW content | Risk to block; intended as a separate adult product | Intended, as a separate adult product | Jordan's pick. FollowSet stays SFW (App Store 1.1.4, Stripe, GitHub, Supabase terms). The adult product needs its own stack, viewer age verification, and verified signed consent for every likeness, which overrides #26 for adult content. | 2026-12-06 |

@@ -152,8 +152,8 @@ One line per decision. Full options and rationale live in `docs/DECISIONS.md`; a
 | 26 | 2026-12-06 | Creator likeness models (LoRA) allowed now, without requiring a signed license; consent log kept. |
 | 27 | 2026-12-06 | Fix the Followset Original's demos first; creator demos in the marketplace later. |
 | 28 | 2026-12-06 | Today's demo media is recorded as made with Grok. |
+| 29 | 2026-12-06 | NSFW content is intended, but only as a separate adult product with its own repo, hosting, payments, age verification, and verified signed likeness consent. FollowSet stays SFW. |
 | — | pending | 10 redesign decisions (§6). |
-| — | pending | L7: is NSFW content a risk to block (spec assumes this) or intended? Consequences in `docs/EXERCISE_LIBRARY.md` §7.3. |
 
 ## 9. Update protocol
 
@@ -187,6 +187,7 @@ Newest first. One row per significant change. Entries before 2026-12-05 came fro
 
 | Date | Tool | Change |
 |---|---|---|
+| 2026-12-06 | Claude | Decision #29: NSFW only as a separate adult product; FollowSet stays SFW. Requirements in `docs/EXERCISE_LIBRARY.md` §7.3. |
 | 2026-12-06 | Claude | Exercise library spec: tool recommendation (motion control: Kling 2.6, or Wan 2.2 Animate locally) and a content moderation policy with an automated NSFW check before review (`docs/EXERCISE_LIBRARY.md` §7.2–7.3). L7 pending. |
 | 2026-12-06 | Claude | Recorded Jordan's exercise library picks (#23–28): web review page, fully generated demos behind a mandatory review gate, LoRA allowed now, media made with Grok. Added the local Mac Studio generation assessment (`docs/EXERCISE_LIBRARY.md` §7.1). |
 | 2026-12-06 | Claude | Added the exercise library spec (`docs/EXERCISE_LIBRARY.md`): audit of current demos (14 of 38 GIFs wrong), a phone review screen with JSON export, 3 recorded reference videos per move, creator-recorded or reference-driven generated demos with likeness consent. Spec only. Decisions L1–L6 pending. |

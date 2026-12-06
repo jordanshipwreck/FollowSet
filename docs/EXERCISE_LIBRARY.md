@@ -144,7 +144,9 @@ The best fit is **motion control** (motion transfer), not text-to-video. You giv
 
 ### 7.3 Content moderation (NSFW)
 
-Jordan flagged that NSFW video might get generated (2026-12-06). Whether that's a risk to block or something intended is pending (decision L7). Until he answers, the spec treats it as a **risk to block**:
+Jordan flagged that NSFW video might get generated, and on 2026-12-06 chose **intended, as a separate adult product** (L7 = B, decision #29). That splits the work in two:
+
+**FollowSet itself stays SFW.** Everything below applies to FollowSet with no exceptions:
 
 - **Policy:** no nudity, sexual content, or sexualized framing in any demo, reference, or creator media, ever. Fitness clothing is fine. That holds for every creator, LoRA or not.
 - **Why it's a hard line for this app:** App Store rule 1.1.4 bars overtly sexual material (blocks the native iPhone app); Stripe's prohibited-business list covers adult content (blocks payments); and GitHub's and Supabase's terms restrict sexually explicit content (blocks hosting). Explicit content made from a real person's likeness without clear written consent can also be a crime in the US (TAKE IT DOWN Act, 2025) and many states. With LoRAs allowed and no license (L4 = A), this is the highest-risk combination in the project.
@@ -152,6 +154,15 @@ Jordan flagged that NSFW video might get generated (2026-12-06). Whether that's 
 - **Tool settings:** hosted tools keep their content filters on. Local models (Wan) have no filter, so the automated check is mandatory for local output.
 - **LoRA guardrail:** a creator's LoRA is used only for demo clips in their own programs, with prompts and settings fixed by the pipeline, not free text from the creator.
 - **Record:** `DemoRecord.moderation?: { checkedAt: string; tool: string; passed: boolean }`. The review gate (§6.4) also requires `moderation.passed === true` for generated demos.
+
+**The adult product is separate, and out of scope for this repo.** Before any work on it starts, it needs:
+
+- **Its own everything:** private repo, hosting, storage, domain, and payment processor that allow adult content. Nothing in FollowSet's public repo, GitHub Pages, Supabase project, Stripe account, or iPhone app. No shared accounts, so one can't get FollowSet's accounts banned.
+- **Verified, signed, written consent for every real person's likeness**, specific to sexual content, revocable, with ID and age (18+) verification and records kept. This overrides decision #26 for adult content: a FollowSet creator's fitness LoRA is never reused for adult output without that separate consent. Explicit content from someone's likeness without it is illegal in the US (TAKE IT DOWN Act, 2025) and many states. Claude won't help build that pipeline without it.
+- **Age verification for viewers**, which many US states and countries now require by law for adult sites.
+- **Generation tools that permit it:** the hosted tools in §7.2 ban explicit output and can close accounts, so the adult product needs its own tools and accounts, separate from FollowSet's.
+- **Legal review** before launch (consent records, age verification, payment processor rules, jurisdictions).
+
 
 ## 8. Decisions (answered by Jordan 2026-12-06)
 
@@ -162,5 +173,5 @@ Jordan flagged that NSFW video might get generated (2026-12-06). Whether that's 
 | L3 | How replacements and references are made | **B: generated end to end** | Claude recommended recorded references; the review gate (§6.4) is mandatory |
 | L4 | Creator likeness (LoRA) | **A: allowed now** | Risk noted in §4; consent log kept |
 | L5 | Marketplace scope | **A: fix the Followset Original first, creator demos later** | |
-| L7 | NSFW: a risk to block, or intended content? | **Pending** | Spec assumes a risk to block (§7.3) |
+| L7 | NSFW: a risk to block, or intended content? | **B: intended, as a separate adult product** | FollowSet stays SFW; the adult product needs its own stack and verified consent (§7.3) |
 | L6 | Where today's media came from | **Grok** (Jordan's recollection) | Record `maker: "Grok"`, `license: "owned (xAI terms)"` after confirming the terms |
